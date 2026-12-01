@@ -67,7 +67,7 @@ MINUTES_PER_METRE_CLIMB = 1 / 10      # 1 minute for every 10 m of ascent
 # ===========================================================================
 # PART 2: NaismithCalculator
 # ---------------------------------------------------------------------------
-# This part does the arithmetic of Naismith's rule and nothing else.
+# This part does the calculation of Naismith's rule and nothing else.
 # It answers two questions:
 #   1. "How much did I climb?"  -> ascent()
 #      Given the heights along a road in walking order, add up only the
