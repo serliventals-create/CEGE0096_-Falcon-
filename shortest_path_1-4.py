@@ -407,3 +407,61 @@ class RoutePlanner:
         return (sum(e["length"] for e in edges),
                 sum(e["ascent"] for e in edges),
                 sum(e["time"] for e in edges))
+
+
+# ===========================================================================
+# PART 5: Testing helper and manual test
+# ---------------------------------------------------------------------------
+# Task 8 needs the start and end nodes from Task 7. So that this file can be tested on its own now,
+# _nearest_node_for_testing() finds the nearest node the slow, simple way
+# (checking every node). It is ONLY for testing: main.py will use the
+# group's Task 7 (R-tree) implementation instead.
+# ===========================================================================
+
+def _nearest_node_for_testing(nodes, x, y):
+    """Return the ITN node nearest to (x, y) by checking every node.
+
+    TEMPORARY helper so this file can be tested on its own before Task 7
+    is finished. In main.py, use the group's Task 7 (R-tree) implementation
+    instead.
+    """
+    return min(nodes, key=lambda n: math.dist(nodes[n]["coords"], (x, y)))
+
+
+# ---------------------------------------------------------------------------
+# Manual test: this block only runs when the file is run directly
+# (python shortest_path.py), not when it is imported by main.py.
+# It runs the whole chain for the test point given in the brief:
+#   user point -> highest point (Task 6) -> nearest nodes (temporary)
+#   -> quickest route (Task 8), and compares it with the shortest-distance
+#   route.
+# ---------------------------------------------------------------------------
+if __name__ == "__main__":
+    # Change these paths to the files from Material.zip.
+    ITN_PATH = "Material/itn/solent_itn.json"
+    ELEVATION_PATH = "Material/elevation/SZ.asc"
+    USER_POINT = (439619, 85800)      # test point suggested in the brief
+
+    from highest_point import HighestPointFinder   # Task 6
+
+    highest = HighestPointFinder(ELEVATION_PATH).find_highest_point(
+        *USER_POINT)
+
+    network = ITNNetwork(ITN_PATH, ELEVATION_PATH)
+    start = _nearest_node_for_testing(network.nodes, *USER_POINT)
+    end = _nearest_node_for_testing(network.nodes, highest[0], highest[1])
+
+    planner = RoutePlanner(network)
+    path, route, minutes = planner.shortest_path(start, end)
+    length, climb, _ = planner.route_summary(path)
+
+    print(f"User location: {USER_POINT}, start node: {start}")
+    print(f"Highest point: ({highest[0]:.1f}, {highest[1]:.1f}), "
+          f"{highest[2]:.1f} m, end node: {end}")
+    print(f"Route: {len(path)} nodes, {length / 1000:.2f} km, "
+          f"{climb:.0f} m of climb, about {minutes:.0f} minutes on foot")
+
+    # Compare with the shortest-distance route.
+    _, _, distance_minutes = planner.shortest_path(start, end,
+                                                   weight="length")
+    print(f"Shortest-distance route would take {distance_minutes:.0f} min")
