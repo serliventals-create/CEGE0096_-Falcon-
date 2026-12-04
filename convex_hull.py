@@ -1,12 +1,13 @@
 # For this convex hull edit, Claude was used to review the code, and suggested that the code should be changed
 # so that collinear points are handled correctly, and only the farthest point is included in the final convex hull output.
+# This ensures that the convex hull is correctly formed and that collinear points do not create unnecesary vertices in the output.
 
 import pandas as pd
 from orientation import OrientationCheck
 from plotter import Plotter
 
 def squared_distance(a, b):
-    """Return the squared distance between two (x, y) points."""
+    """Return the squared distance between two (id, x, y) points."""
     return (a[1] - b[1]) ** 2 + (a[2] - b[2]) ** 2
 
 SHOW_PLOT = False # Set this to true to enable plotting of the convex hull and points
