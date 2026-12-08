@@ -1,3 +1,45 @@
+## Week 9- 
+
+### My Contributions
+My main contributions for this week involved continuing to smoothen the main.py integration of all individual tasks, as well as brainstorming and discussing creativity elements. 
+I  worked on structuring the group's main.py file to coordinate the application. This involved obtaining the user's coordinates from Task 1, passing them into Task 6, and then supplying both the original location and highest-point result to Task 7. I examined how 
+Task 7's returned node identifiers could be passed into Task 8 for the quickest-route calculation. I also reviewed the expected output formats of the routing and mapping components to understand how the calculated route could eventually be displayed using Task 5.
+
+### Challenges and Learning 
+The main challenge this week was ensuring that independently developed components used compatible input and output formats. In particular, I needed to distinguish between geographical coordinates, elevation values, ITN node identifiers and route geometries. I also identified 
+potential integration issues involving Python imports, file paths, and external libraries. This work improved my understanding of how separate Python modules can be organised into a larger application and highlighted the importance of establishing consistent interfaces between group members.
+Although keeping track of various elements was difficult, this strengthened my understanding of the workflow and various methods my team members used to solve their individual tasks. 
+
+### Relevant Code Commits
+No relevant commits 
+
+### Plans for Next Week
+Determine the final creativity component and implement it in the final group code. Complete integration of all tasks. Meet with group members to discuss where additional support is needed. Discuss the final presentation and allocate tasks for this. 
+
+## Week 8- 
+
+### My Contributions
+This week my main contributions were in editing my Task 7 code to fit seamlessly into code from tasks preceding and following it. I fixed inconsistencies in code in my own tasks to make sure they would take proper inputs from previous tasks. 
+Additionally, I went through tasks 1 through 7 to attempt to integrate inputs and outputs into the main.py. As all the tasks are not complete, this will most definitely need to be revisited, but it was helpful to see how the final code would 
+flow. I reviewed the code for Tasks 1, 2, 4, 5, 6 and 8 to understand how the individual functions and classes could be combined into a complete emergency evacuation route planning application. I considered the sequence in which the tasks should run 
+and how their outputs should be passed between modules. A key part of this work involved examining the compatibility between Task 6 and Task 7. Task 6 identifies the highest elevation point within a 5 km radius of the user's location and returns its 
+easting, northing and elevation. However, my nearest-neighbour function requires only the two geographical coordinates. To resolve this, I updated find_route_nodes() to extract the first two values from the highest-point result using Python slicing ([:2]).
+
+### Challenges and Learning 
+I encountered several challenges while attempting to integrate code from individual group members. First was trying to understand my group members' code. Although everyone's code was sufficiently labelled and explained, 
+it took some time to get familiar with the concepts they were using to solve individual problems. This challenge also made me realise that my code may not be clear to someone who is not familiar with my individual task. Because of this, 
+a future edit I need to make on my own code is to add more detailed comments to thoroughly explain the process. 
+Another challenge I identified while attempting to integrate everyone's code was a conceptual problem. I realised that if the user was standing halfway along the road, task 8 needed to check for connectivity or if the route is private. These are 
+potential errors that can cause further issues in Task 5. As task 8 is actively being worked on by Eric, I will discuss this with him. 
+
+### Relevant Code Commits
+Commited initial integration of everyone's code contributions to main.py.  
+
+### Plans for Next Week
+Label and explain my code with the proper notation. Everyone is to finish their individual tasks. Notations should be consistent throughout for smooth integration. Discuss and determine the creative element 
+of our code, and determine who contributes to what aspects of it. The integration of the creative element is estimated to take around 2 to 3 weeks. 
+
+
 ## Week 7- 
 
 ### My Contributions
@@ -10,8 +52,7 @@ Task 7 with Task 8, which requires the network node identifiers to calculate a r
 ### Challenges and Learning 
 I had several inconsistencies in naming, which caused issues with imports. I also encountered issues with debugging and implementation of the R- tree concept into physical code.
 Working through these issues improved my understanding of file paths, external libraries, and virtual environments. I also developed a clearer understanding of how R-tree nearest-neighbour 
-searching works and how the resulting node information can be used in network-based route planning.
-
+searching works and how the resulting node information can be used in network-based route planning. 
 
 
 ### Relevant Code Commits
