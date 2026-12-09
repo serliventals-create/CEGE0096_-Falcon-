@@ -411,7 +411,7 @@ Commit my progress to my branch and update this diary before the next deadline.
 - [`<hash>`](https://github.com/[OWNER]/CEGE0096_[GROUPNAME]/commit/<hash>)
   — Connect Task 8 to Task 7 nearest-node code
 - [`<hash>`](https://github.com/[OWNER]/CEGE0096_[GROUPNAME]/commit/<hash>)
-  — Merge Task 8 into main (pull request #[N])
+  — Merge Task 8 into main
 - [`<hash>`](https://github.com/serliventals-create/CEGE0096_-Falcon-/blob/c_liu_26222131/diaries/individual_diary_c_liu_26222131.md)
   — Add Week 9 individual diary entry
 
