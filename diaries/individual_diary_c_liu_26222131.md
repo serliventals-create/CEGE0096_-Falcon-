@@ -406,7 +406,7 @@ Commit my progress to my branch and update this diary before the next deadline.
 
 ### Relevant Commits
 
-- [`<hash>`](https://github.com/[OWNER]/CEGE0096_[GROUPNAME]/commit/<hash>)
+- [`<hash>`](https://github.com/serliventals-create/CEGE0096_-Falcon-/blob/c_liu_26222131/shortest_path.py)
   — Complete manual test and run Task 8 on real data (Part 5)
 - [`<hash>`](https://github.com/[OWNER]/CEGE0096_[GROUPNAME]/commit/<hash>)
   — Connect Task 8 to Task 7 nearest-node code
