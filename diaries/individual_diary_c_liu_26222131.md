@@ -357,6 +357,85 @@ Commit my progress to my branch and update this diary before the next deadline.
 - Compare the Naismith route with the shortest-distance route for the test
   point, and record the difference.
 - Replace the temporary nearest-node helper with Winnie and Serena's Task 7
+
+  ## Week 9 — Coursework Development
+
+*Date: [4 Dec 2026]*
+
+### My Contributions
+
+- **Completed Task 8 — Shortest Path using Naismith's rule** by finishing
+  Part 5 of `shortest_path.py`:
+  - Finished the manual test, which runs the whole chain for the test point
+    (439619, 85800): user location → highest point (Task 6) → nearest ITN
+    nodes → quickest route (Task 8).
+  - Ran it on the real ITN and elevation data. The quickest route has
+    [N] nodes, is [X.XX] km long with [N] m of climb, and takes about
+    [N] minutes on foot. The shortest-distance route would take about
+    [N] minutes.
+  - [Replaced the temporary nearest-node helper with Winnie and Serena's
+    Task 7 code, and checked that the node ids match the ITN data.]
+  - Tim reviewed Task 8, and I merged it into `main` through a
+    pull request.
+- **Took on two new responsibilities for the rest of the project**:
+  - **Integrating `main.py`**: connecting all the tasks into one program, so
+    that running `main.py` takes the user's location and produces the final
+    map with the route.
+  - **Testing**: testing the integrated program as a whole, not just each
+    task on its own.
+
+### Challenges and Learning
+
+- **Running on the full dataset**: the hand-made test networks were small,
+  but the real ITN network is much larger. Sampling all the road vertices in
+  one pass kept the graph building fast enough on the full data.
+- **Checking the result is sensible**: it is hard to tell from numbers alone
+  whether a route is correct. Comparing the Naismith route with the
+  shortest-distance route helped: the Naismith route should be the same or
+  avoid steep climbs, and should never take longer.
+- **Connecting to Task 7**: Task 8 depends on the node ids returned by Task 7.
+  Agreeing the id format early in Week 4 made this connection
+  straightforward.
+- **Seeing the whole program**: finishing Task 8 means every core task now
+  works on its own. I learned that integration needs its own planning: each
+  task must use the agreed inputs and outputs, otherwise they will not fit
+  together in `main.py`.
+- **Using GenAI responsibly**: I used GenAI to help structure the code and
+  comments, and checked my understanding by running the code on the real data
+  and checking the results. The use is declared at the top of the file.
+
+### Relevant Commits
+
+- [`<hash>`](https://github.com/[OWNER]/CEGE0096_[GROUPNAME]/commit/<hash>)
+  — Complete manual test and run Task 8 on real data (Part 5)
+- [`<hash>`](https://github.com/[OWNER]/CEGE0096_[GROUPNAME]/commit/<hash>)
+  — Connect Task 8 to Task 7 nearest-node code
+- [`<hash>`](https://github.com/[OWNER]/CEGE0096_[GROUPNAME]/commit/<hash>)
+  — Merge Task 8 into main (pull request #[N])
+- [`<hash>`](https://github.com/[OWNER]/CEGE0096_[GROUPNAME]/commit/<hash>)
+  — Add Week 9 individual diary entry
+
+### Plans for Next Week
+
+- **Integrate `main.py`**:
+  - collect the final versions of every task from `main`;
+  - connect them in order: Task 1 (user input) → Task 6 → Task 7 → Task 8 →
+    Task 5 (map), with Task 4 (convex hull) run as its own part;
+  - use the group's agreed OOP structure (Task 3), so `main.py` only creates
+    the objects and connects them;
+  - make sure clear messages are shown when something goes wrong, e.g. when
+    the user's location is outside the allowed area.
+- **Test the integrated program**:
+  - run `main.py` with the test point (439619, 85800) and several other
+    locations, including points near the coast and near the edge of the
+    allowed box;
+  - check that points outside the box are rejected with a message;
+  - check the final map: user location, highest point, route, colour bar,
+    north arrow, scale bar and legend;
+  - check that only the permitted packages are imported, and run a PEP8
+    check on all files;
+  - record any problems and tell the member responsible for that task.
+- Continue committing weekly and update this diary.
   implementation once it is ready.
 - Pass the route `LineString` to Winnie so it can be plotted on the Task 5 map.
 - Ask Tim to review Task 8, then merge it into `main` through a
