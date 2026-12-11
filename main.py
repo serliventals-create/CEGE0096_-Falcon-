@@ -12,6 +12,7 @@ You may create additional files and packages as your design requires.
 import sys
 from pathlib import Path
 
+from walking_profile import get_walking_profile
 from highest_point import HighestPointFinder
 from nearest_itn import NearestITNNode
 
@@ -36,6 +37,8 @@ def main():
     user_location = get_user_location()
 
     print("User location:", user_location)
+
+    walking_speed, search_radius = get_walking_profile()
 
     # TASK 6: Find highest point within 5 km (eric)
     project_folder = Path(__file__).resolve().parent
