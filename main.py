@@ -47,7 +47,7 @@ def main():
         project_folder / "Material" / "elevation" / "SZ.asc"
     )
 
-    finder = HighestPointFinder(raster_path)
+    finder = HighestPointFinder(raster_path, radius = search_radius)
 
     highest_point = finder.find_highest_point(
         *user_location
