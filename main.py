@@ -12,7 +12,7 @@ You may create additional files and packages as your design requires.
 import sys
 from pathlib import Path
 
-from walking_profile import get_walking_profile
+from creative_itn import get_walking_profile
 from highest_point import HighestPointFinder
 from nearest_itn import NearestITNNode
 
