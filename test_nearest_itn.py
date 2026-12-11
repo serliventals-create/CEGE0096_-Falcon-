@@ -48,5 +48,3 @@ print("Minimum calculated distance:", minimum_distance)
 
 assert math.isclose(distance, minimum_distance, abs_tol= 0.000001)
 print('Test 2 passed')
-
-
