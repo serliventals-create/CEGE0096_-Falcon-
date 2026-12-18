@@ -1,3 +1,30 @@
+## Week 10- 
+
+### My Contributions
+My main contributions for this week involved brainstorming, writing, and implementing the creative element of our project. There were several ideas that were brought up, and I decided to add the 'age and speed' idea. The creative component is based on the idea that individuals have different walking speeds
+that will affect their scope for where the highest elevation point is. For example, a child, adult, and senior citizen will all walk at different speeds. The code is initialised in task 1, where the user can input their location and age; alternatively, they can also manually input their speed. Depending on the 
+age, they will get filtered into different speeds, listed below- this is an estimated walking speed based on age. The speed adjusts the radius in task 6, which will find the highest elevation within that distance. Task 7 still finds the nearest road-network nodes to the user and the selected highest point. And task 8
+calculates the route using the adjusted walking speed.
+Age	Assumed speed search radius
+25	  5 km/h	        5,000 m
+50	  4.5 km/h	      4,500 m
+65	  4 km/h	        4,000 m
+80	  3 km/h	        3,000 m
+
+
+### Challenges and Learning 
+The main challenge was in the logic with the creative element. My creativity component works mathematically as an initial approximation, but is not necessarily correlated with how far the user can walk within the hour. This is because the road route to the highest point may involve bends, detours and uphill sections, 
+that will also affect the speed. For a more advanced creative extension, Task 8 could calculate actual walking times and identify the highest reachable destination within the time limit. 
+Therefore, this creative component is an estimated walking-speed-based search area, not a guaranteed reachable area.
+
+### Relevant Code Commits
+Creative element and application into main.py. 
+
+### Plans for Next Week
+For the presentation, we could demonstrate how different user profiles at the same starting location can produce different search radii, highest-point destinations, and estimated route times. However, need to acknowledge the limitations of using straight-line distance instead of route-based travel time.
+Discuss other potential creative elements, discuss adjustments for my creative element, and edit. Discuss presentation components. 
+
+
 ## Week 9- 
 
 ### My Contributions
