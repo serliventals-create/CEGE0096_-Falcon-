@@ -441,3 +441,93 @@ Commit my progress to my branch and update this diary before the next deadline.
 - Ask Tim to review Task 8, then merge it into `main` through a
   pull request.
 - Continue committing weekly and update this diary.
+
+## Week 10 — Integration, Testing and Creativity Planning
+
+*Date: [11 Dec 2026]*
+
+### My Contributions
+
+- **Integrated `main.py`**: connected all the core tasks into one program.
+  Running `main.py` now:
+  1. asks the user for a location and checks it is inside the allowed area
+     (Task 1);
+  2. finds the highest point within 5 km (Task 6);
+  3. finds the nearest ITN nodes to the user and to the highest point
+     (Task 7);
+  4. finds the quickest route with Naismith's rule (Task 8);
+  5. plots the final map with the user's location, the highest point and the
+     route (Task 5).
+
+  The convex hull (Task 4) runs as its own part, reading `input.csv` and
+  writing `output.csv`. `main.py` follows the group's OOP structure
+  (Task 3): it only creates the objects and connects them.
+- **Testing the integrated program** (ongoing):
+  - ran `main.py` with the test point (439619, 85800) and [N] other locations,
+    including points near the coast and near the edge of the allowed box;
+  - checked that a location outside the allowed box is rejected with a clear
+    message;
+  - checked the final map for the user's location, highest point, route,
+    colour bar, north arrow, scale bar and legend;
+- **Suggested three ideas for the creativity component**, and showed how each
+  one builds on outputs from our core tasks:
+  - **Option 1 – Walking-time zones**: show every area the user can reach on
+    foot within 10, 20 and 30 minutes, outlined with our own convex hull code.
+    It uses Task 1 (start point), Task 8 (the road network weighted by
+    walking time) and Task 4 (convex hull), and Task 5 draws the zones on the
+    map.
+  - **Option 2 – Flood-level scenario**: the user enters a water level, roads
+    below that height are removed, and the route is recalculated and
+    redrawn. It uses Task 8 (the road network with heights) and Task 6
+    (highest point), re-runs Task 7 if a nearest junction is under water, and
+    Task 5 shows the routes before and after.
+  - **Option 3 – Route height profile and arrival time**: a chart of height
+    against distance along the route, with a summary of distance, total climb
+    and expected arrival time. It uses Task 8 (the route and its walking
+    time) and the elevation data from Task 6, and sits next to the Task 5 map.
+
+### Challenges and Learning
+
+- **Integration**: connecting the tasks showed how important the interfaces
+  we agreed in Week 4 were.
+- **Testing the whole program**: testing each task on its own was not enough.
+  Some problems only appear when tasks run together, so testing the full
+  chain with different locations was essential.
+- **Thinking about the creativity ideas**: I tried to choose ideas that reuse
+  our own code instead of starting from scratch, so the extra feature fits
+  the evacuation scenario. While planning, I noticed some points to discuss
+  with the group:
+  - Option 1: NetworkX can find all nodes within a walking-time limit from
+    the start node. A convex hull around those nodes is easy to draw, but it
+    can include areas between roads that cannot actually be reached, so the
+    zones would slightly overestimate the reachable area.
+  - Option 2: removing flooded roads may disconnect the user from the
+    highest point, so the program must handle the case where no route
+    exists.
+  - Option 3: the height profile needs elevation sampled at regular intervals
+    along the route line, and the arrival time is the current time plus the
+    Naismith walking time.
+
+### Relevant Commits
+
+- [`<hash>`](https://github.com/[OWNER]/CEGE0096_[GROUPNAME]/commit/<hash>)
+  — Integrate Tasks 1, 5, 6, 7 and 8 in main.py
+- [`<hash>`](https://github.com/[OWNER]/CEGE0096_[GROUPNAME]/commit/<hash>)
+  — Run Task 4 convex hull from main.py
+- [`<hash>`](https://github.com/[OWNER]/CEGE0096_[GROUPNAME]/commit/<hash>)
+  — [Fix found during integration testing]
+- [`<hash>`](https://github.com/[OWNER]/CEGE0096_[GROUPNAME]/commit/<hash>)
+  — Add Week 10 individual diary entry
+
+### Plans for Next Week
+
+- Discuss the three creativity options at the group meeting, choose one and
+  agree who leads it and who presents.
+- Make sure the creativity code stays separate from the core tasks, as the
+  brief requires.
+- Book the creativity presentation slot by emailing the module lead before
+  23:59 on 8 January.
+- Finish testing `main.py`: run a PEP8 check on all files, confirm that only
+  the permitted packages are used in the core tasks, and fix any remaining
+  problems with the members responsible.
+- Continue committing and update this diary.
