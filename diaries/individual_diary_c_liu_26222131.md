@@ -510,13 +510,11 @@ Commit my progress to my branch and update this diary before the next deadline.
 
 ### Relevant Commits
 
-- [`<hash>`](https://github.com/[OWNER]/CEGE0096_[GROUPNAME]/commit/<hash>)
+- [`<hash>`](https://github.com/serliventals-create/CEGE0096_-Falcon-/blob/s_liventals_26253036/main.py)
   — Integrate Tasks 1, 5, 6, 7 and 8 in main.py
-- [`<hash>`](https://github.com/[OWNER]/CEGE0096_[GROUPNAME]/commit/<hash>)
+- [`<hash>`](https://github.com/serliventals-create/CEGE0096_-Falcon-/blob/s_liventals_26253036/convex_hull.py)
   — Run Task 4 convex hull from main.py
-- [`<hash>`](https://github.com/[OWNER]/CEGE0096_[GROUPNAME]/commit/<hash>)
-  — [Fix found during integration testing]
-- [`<hash>`](https://github.com/[OWNER]/CEGE0096_[GROUPNAME]/commit/<hash>)
+- [`<hash>`](https://github.com/serliventals-create/CEGE0096_-Falcon-/blob/c_liu_26222131/diaries/individual_diary_c_liu_26222131.md)
   — Add Week 10 individual diary entry
 
 ### Plans for Next Week
