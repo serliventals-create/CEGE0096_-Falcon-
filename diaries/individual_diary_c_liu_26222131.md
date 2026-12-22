@@ -529,3 +529,78 @@ Commit my progress to my branch and update this diary before the next deadline.
   the permitted packages are used in the core tasks, and fix any remaining
   problems with the members responsible.
 - Continue committing and update this diary.
+
+## Week 11 — Creativity Feature and Testing
+
+*Date: [18 Dec 2026]*
+
+### My Contributions
+
+- **Creativity feature: age-based walking speed** (with Serena):
+  - Worked with Serena to add an age/speed element to the program. The user
+    now enters their age, and the walking speed is adjusted according to it
+    instead of always using the fixed 5 km/h from Naismith's rule.
+  - Because the speed changes, the result also changes: [describe exactly
+    how, e.g. the search radius for the highest point is based on how far the
+    user can walk in the available time, so a slower walker is sent to a
+    nearer high point; and the walking time of the route is recalculated with
+    the new speed].
+  - Age groups and speeds used: [e.g. under 18: 4.0 km/h; 18–39: 5 km/h; 40-59: 4.5 km/h;
+    60 and over: 3.0 km/h], with a  reason for these values:
+    [https://www.ukhillwalking.com/articles/skills/how_to_calculate_route_times_using_naismiths_rule-7777].
+  - The creativity code is kept separate from the core tasks, as the brief
+    requires: [https://github.com/serliventals-create/CEGE0096_-Falcon-/blob/s_liventals_26253036/creative_itn.py].
+
+- **Testing Task 7 (nearest ITN node)**, as part of my testing role: wrote a
+  test script for Serena and Winnie's `NearestITNNode` class using the test
+  point (439619, 85800) and a sample highest point (440850, 86900):
+  - **Test 1** checks that `find_route_nodes()` returns a start node and an
+    end node, that each result contains three values (node id, coordinates
+    and distance), and that they match calling `find_nearest()` separately
+    for the user location and the highest point.
+  - **Test 2** checks that the R-tree search really returns the nearest node.
+    It calculates the distance from the point to every ITN node by brute
+    force (Pythagoras) and checks that the smallest distance equals the
+    distance returned by the R-tree, within a tolerance of 0.000001 m.
+  - Both tests passed.
+
+### Challenges and Learning
+
+- **Choosing realistic speeds**: walking speed depends on age, so we had to
+  decide on age groups and speeds that are reasonable and explain where they
+  come from, rather than guessing.
+- **Making the feature fit the existing code**: the walking speed was already
+  a parameter of `NaismithCalculator`, so the new feature could pass a
+  different speed in without changing the core Task 8 code. This showed the
+  benefit of designing classes with parameters instead of fixed values.
+- **Validating user input**: the age must be a sensible number, so the
+  program has to handle invalid input such as text, negative numbers or very
+  large values.
+- **Testing against an independent answer**: in Test 2, comparing the R-tree
+  result with a brute-force calculation gave a reliable check, because the
+  two methods work in completely different ways. If they agree, the R-tree
+  search is very likely correct.
+
+### Relevant Commits
+
+- [`<hash>`](https://github.com/serliventals-create/CEGE0096_-Falcon-/blob/s_liventals_26253036/creative_itn.py)
+  — Add age input and age-based walking speed (creativity, with Serena)
+- [`<hash>`](https://github.com/serliventals-create/CEGE0096_-Falcon-/blob/s_liventals_26253036/nearest_itn.py)
+  — Add tests for NearestITNNode (Task 7)
+- [`<hash>`](https://github.com/serliventals-create/CEGE0096_-Falcon-/blob/c_liu_26222131/diaries/individual_diary_c_liu_26222131.md)
+  — Add Week 11 individual diary entry
+
+### Plans for Next Week (Christmas holiday)
+
+- Test the age/speed feature with different ages and check that the speed,
+  highest point and route change as expected.
+- Prepare the creativity presentation with Serena: a short live demo showing
+  how different ages give different results (5 minutes, plus 2–3 minutes of
+  questions).
+- Write similar tests for the other tasks, and run a final check of
+  `main.py`: PEP8, permitted packages only, and clear messages for invalid
+  input.
+- Prepare the final submission: all code merged into `main`, individual
+  branches kept, diaries complete, and a ZIP file for Moodle without the
+  datasets.
+- Continue committing and update this diary.
